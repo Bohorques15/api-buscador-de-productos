@@ -1,0 +1,379 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Aplicación",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "HTTPS"
+        }
+    ],
+    "paths": {
+        "/login": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Iniciar Sesión",
+                "operationId": "67d6d0fdd54fba132e1b6f55ca254183",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/logout": {
+            "get": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Cerrar Sesión",
+                "operationId": "c2ef43513fcaf9bcfcbf8d36b3b0d679",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/signup/verifyEmail": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Verificar Email para registro de usuario",
+                "operationId": "b6bb37a54a4f85d4e4fd636483116009",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/signup/verifyCode": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Verificar Codigo recibido al email del usuario a registrar",
+                "operationId": "8f13605b2cb4351f793358676fd7a6a1",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/signup/finishSignUp": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Registrar nuevo usuario con email verificado",
+                "operationId": "fe522a760b7d93d16ce6405dfb801fff",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/password/forgot-password": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Envio de correo para cambio de contraseña",
+                "operationId": "afc0f868683a2670b042816493d0b0b0",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/password/reset": {
+            "post": {
+                "tags": [
+                    "Autentificación"
+                ],
+                "summary": "Cambio de contraseña con codigo de verificación",
+                "operationId": "b16c67b06cd8178b6f39ea6648126d56",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/categories": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener las categorias de los establecimientos",
+                "operationId": "9cd0de4dcf0aaeba704b199d9b474fca",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/enterprise": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Buscar los establecimientos disponibles",
+                "operationId": "e00d5745f45921ca6ec0892eb983f45f",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/enterprise/promotions": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener promociones",
+                "operationId": "3cdb8fef819367bda82a279d28e4b0a4",
+                "parameters": [
+                    {
+                        "name": "enterprise_id",
+                        "in": "path",
+                        "description": "Id del establecimiento opcional",
+                        "required": false
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/favorite": {
+            "post": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener los establecimientos favoritos de un usuario",
+                "operationId": "ca30feca9e37cb73fb4f67c108cc869c",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/favorite/toggle": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Agregar o Eliminar establecimiento favorito",
+                "operationId": "82519034bf73786aaf160b23ef3d7386",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/user/getCurrent": {
+            "get": {
+                "tags": [
+                    "Usuario"
+                ],
+                "summary": "Obtener usuario logueado",
+                "operationId": "b2e331f3f51c49aec0d1f69ea891836e",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/user/profile/update": {
+            "post": {
+                "tags": [
+                    "Usuario"
+                ],
+                "summary": "Actualizar perfil",
+                "operationId": "1d68f13292bd22e27ac7e850c637b7bf",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/user/change/password": {
+            "post": {
+                "tags": [
+                    "Usuario"
+                ],
+                "summary": "Actualizar contraseña",
+                "operationId": "ca981051020703fec6188e594fa46d4c",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        },
+        "/user/searchHistory": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener historial de busqueda de un usuario",
+                "operationId": "abb770089e760401b556775564a533f0",
+                "responses": {
+                    "200": {
+                        "description": "Informacion recibida."
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "scalar": "auth"
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "petstore_auth": {
+                "type": "oauth2",
+                "flows": {
+                    "implicit": {
+                        "authorizationUrl": "http://petstore.swagger.io/oauth/dialog",
+                        "scopes": {
+                            "write:pets": "modify pets in your account",
+                            "read:pets": "read your pets"
+                        }
+                    }
+                }
+            },
+            "api_key": {
+                "type": "apiKey",
+                "name": "api_key",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Autentificación",
+            "description": "Autentificación"
+        },
+        {
+            "name": "Establecimientos",
+            "description": "Establecimientos"
+        },
+        {
+            "name": "Usuario",
+            "description": "Usuario"
+        }
+    ]
+}
